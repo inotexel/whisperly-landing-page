@@ -1,0 +1,210 @@
+{
+  "releases": [
+    {
+      "version": "3.3.0",
+      "date": "2026-12-01",
+      "groups": [
+        {
+          "name": "New",
+          "bullets": [
+            {
+              "title": "Better Auto Answer model",
+              "body": "A new on-device model decides more accurately which questions to answer. In Settings > Intelligence."
+            },
+            {
+              "title": "Your projects in interviews",
+              "body": "Add your GitHub repos and answers draw on your real work. In Profile Intelligence > Project Intel."
+            },
+            {
+              "title": "Hidden on shared screens",
+              "body": "While your screen is mirrored to a projector or TV, Whisperly hides and comes back after."
+            },
+            {
+              "title": "Show and hide from your phone",
+              "body": "The phone mirror page can show or hide Whisperly on your computer."
+            },
+            {
+              "title": "Run results in page capture",
+              "body": "On HackerRank and LeetCode, the capture also includes your code's run result and errors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "3.2.1",
+      "date": null,
+      "groups": [
+        {
+          "name": "Added",
+          "bullets": [
+            {
+              "title": "Connection help",
+              "body": "The app works out the likely cause of a failed connection and tells you what to try."
+            }
+          ]
+        },
+        {
+          "name": "Improved",
+          "bullets": [
+            {
+              "title": "Crash details",
+              "body": "The report says where a run crashed, how far startup got and what it last did."
+            },
+            {
+              "title": "Auto Answer sharing",
+              "body": "The consent text says typed chat and AI answers are shared along with transcripts."
+            }
+          ]
+        },
+        {
+          "name": "Fixed",
+          "bullets": [
+            {
+              "title": "Local speech",
+              "body": "Auto Detect no longer returns empty or gibberish text in Spanish, French, German or Hindi."
+            },
+            {
+              "title": "Launcher",
+              "body": "The search box no longer opens by itself when Ctrl+B brings the window back."
+            },
+            {
+              "title": "Funnel counts",
+              "body": "Answer-button presses are counted by what came back, so silent answers show up in the funnel report."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-11-15",
+      "groups": [
+        {
+          "name": "Added",
+          "bullets": [
+            {
+              "title": "Smarter Auto Answer",
+              "body": "An on-device model decides which questions are meant for you."
+            },
+            {
+              "title": "Every answer on your phone",
+              "body": "Each overlay answer (buttons, Auto Answer, Direct Assist, spoken follow-ups) streams word by word to the paired phone."
+            },
+            {
+              "title": "Screenshot question",
+              "body": "Choose what a screenshot asks when you type nothing, in Settings > Overlay."
+            },
+            {
+              "title": "Newer speech models",
+              "body": "BYOK Soniox stt-rt-v6 and ElevenLabs Scribe v3, and Nepali in the language picker where the provider supports it."
+            },
+            {
+              "title": "Keep overlay size",
+              "body": "The overlay keeps its size between answers."
+            }
+          ]
+        },
+        {
+          "name": "Changed",
+          "bullets": [
+            {
+              "title": "Open at login",
+              "body": "Open at login is on by default for fresh installs."
+            }
+          ]
+        },
+        {
+          "name": "Improved",
+          "bullets": [
+            {
+              "title": "Screenshot answers",
+              "body": "The first word arrives in about 4 s instead of about 10 s."
+            },
+            {
+              "title": "Auto Answer",
+              "body": "Waits for announced lists and scenarios."
+            },
+            {
+              "title": "Live answers",
+              "body": "Follow the Real-time prompt, skills and Cue Cards on every path."
+            },
+            {
+              "title": "Speed",
+              "body": "The answer path warms up at meeting start."
+            },
+            {
+              "title": "Search",
+              "body": "Heard questions also search files with the on-device embedder."
+            },
+            {
+              "title": "Banners and cards",
+              "body": "One full-window card per launch."
+            },
+            {
+              "title": "Calendar",
+              "body": "Reminders refresh themselves and fire only when right."
+            }
+          ]
+        },
+        {
+          "name": "Fixed",
+          "bullets": [
+            {
+              "title": "Overlay",
+              "body": "Keeps your place when an answer you didn't ask for arrives."
+            },
+            {
+              "title": "Coding questions",
+              "body": "\"Show it in python\" keeps the right problem."
+            },
+            {
+              "title": "System audio",
+              "body": "Restarts after a failed init."
+            },
+            {
+              "title": "Local speech models",
+              "body": "Local speech models switch without a restart."
+            },
+            {
+              "title": "Chat",
+              "body": "A question typed while an answer streams is sent."
+            },
+            {
+              "title": "Screenshot question",
+              "body": "The Screenshot question field keeps spaces and reaches the overlay."
+            },
+            {
+              "title": "Interview answers",
+              "body": "A design problem stated over several sentences routes to a design answer."
+            },
+            {
+              "title": "Privacy",
+              "body": "Question and answer text leave the trace logs."
+            }
+          ]
+        },
+        {
+          "name": "Technical",
+          "bullets": [
+            {
+              "title": "The core/premium boundary is typed and tested for drift"
+            },
+            {
+              "title": "Per-turn LLM call budget and per-provider circuit breaker"
+            },
+            {
+              "title": "app_run_ended telemetry records how the previous run ended."
+            },
+            {
+              "title": "Native fault-injection code stays out of the shipped .node."
+            },
+            {
+              "title": "Electron 43.7.7 and Node 22.13 or later, unchanged."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

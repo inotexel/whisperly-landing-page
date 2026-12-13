@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisperly</title>
+<meta name="description" content="Whisperly listens to your meeting and shows a suggested answer on a glass overlay while you talk.">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+</script>
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CelebMF-Medium.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas class="field" data-field aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#">
+      <img class="show-dark" src="assets/brand/wordmark-light.svg" alt="Whisperly" width="107" height="24">
+      <img class="show-light" src="assets/brand/wordmark-dark.svg" alt="Whisperly" width="107" height="24">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#steps">How it works</a>
+      <a href="#compare">Compare</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" data-theme-toggle>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn-secondary" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- A. Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title" class="display">It listens. You answer.</h1>
+      <p class="lead">Whisperly listens to your meeting and shows a suggested answer while you talk.</p>
+      <p class="actions"><a class="btn-primary" href="#download"><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a></p>
+      <p class="meta">Version 3.3.0 - 497 MB - Windows installer</p>
+    </div>
+    <div class="signal" aria-hidden="true" data-signal>
+      <p class="sig-q"><span class="w">So</span> <span class="w">how</span> <span class="w">would</span> <span class="w">you</span> <span class="w">optimize</span> <span class="w">the</span> <span class="w">current</span> <span class="w">algorithm?</span></p>
+      <svg class="sig-svg" viewBox="0 0 300 100" focusable="false">
+        <rect class="sig-bar" x="0" y="37" width="5" height="26" rx="2.5" style="--i:0"/>
+        <rect class="sig-bar" x="11" y="28" width="5" height="44" rx="2.5" style="--i:1"/>
+        <rect class="sig-bar" x="22" y="19" width="5" height="62" rx="2.5" style="--i:2"/>
+        <rect class="sig-bar" x="33" y="11" width="5" height="78" rx="2.5" style="--i:3"/>
+        <rect class="sig-bar" x="44" y="21" width="5" height="58" rx="2.5" style="--i:4"/>
+        <rect class="sig-bar" x="55" y="32" width="5" height="36" rx="2.5" style="--i:5"/>
+        <rect class="sig-bar" x="66" y="39" width="5" height="22" rx="2.5" style="--i:6"/>
+        <rect class="sig-bar" x="77" y="26" width="5" height="48" rx="2.5" style="--i:7"/>
+        <rect class="sig-bar" x="88" y="13" width="5" height="74" rx="2.5" style="--i:8"/>
+        <rect class="sig-bar" x="99" y="5" width="5" height="90" rx="2.5" style="--i:9"/>
+        <rect class="sig-bar" x="110" y="15" width="5" height="70" rx="2.5" style="--i:10"/>
+        <rect class="sig-bar" x="121" y="27" width="5" height="46" rx="2.5" style="--i:11"/>
+        <rect class="sig-bar" x="132" y="36" width="5" height="28" rx="2.5" style="--i:12"/>
+        <rect class="sig-bar" x="143" y="23" width="5" height="54" rx="2.5" style="--i:13"/>
+        <rect class="sig-bar" x="154" y="9" width="5" height="82" rx="2.5" style="--i:14"/>
+        <rect class="sig-bar" x="165" y="2" width="5" height="96" rx="2.5" style="--i:15"/>
+        <rect class="sig-bar" x="176" y="12" width="5" height="76" rx="2.5" style="--i:16"/>
+        <rect class="sig-bar" x="187" y="25" width="5" height="50" rx="2.5" style="--i:17"/>
+        <rect class="sig-bar" x="198" y="35" width="5" height="30" rx="2.5" style="--i:18"/>
+        <rect class="sig-bar" x="209" y="21" width="5" height="58" rx="2.5" style="--i:19"/>
+        <rect class="sig-bar" x="220" y="10" width="5" height="80" rx="2.5" style="--i:20"/>
+        <rect class="sig-bar" x="231" y="18" width="5" height="64" rx="2.5" style="--i:21"/>
+        <rect class="sig-bar" x="242" y="30" width="5" height="40" rx="2.5" style="--i:22"/>
+        <rect class="sig-bar" x="253" y="38" width="5" height="24" rx="2.5" style="--i:23"/>
+        <rect class="sig-bar" x="264" y="27" width="5" height="46" rx="2.5" style="--i:24"/>
+        <rect class="sig-bar" x="275" y="16" width="5" height="68" rx="2.5" style="--i:25"/>
+        <path class="sig-line" d="M284 50H300"/>
+      </svg>
+      <div class="sig-chip" data-card>
+        <p class="ok-label"><span class="dot-ok"></span>Suggestion</p>
+        <p class="sig-answer"><span class="w">Use</span> <span class="w">a</span> <span class="w">hash</span> <span class="w">map</span> <span class="w">to</span> <span class="w">cache</span> <span class="w">the</span> <span class="w">intermediate</span> <span class="w">results.</span></p>
+        <div class="sig-chips"><span class="chip">What to answer?</span><span class="chip chip-clarify" data-clarify>Clarify</span></div>
+      </div>
+      <p class="tag">Illustrative sample</p>
+    </div>
+  </div>
+</section>
+
+<!-- A2. Provider band and conferencing platforms -->
+<section id="providers" class="section" aria-labelledby="providers-title">
+  <div class="wrap">
+    <h2 id="providers-title" class="h2" data-reveal>Works with the AI providers you already use.</h2>
+    <p class="lead" data-reveal>Whisperly needs one AI key from a provider below. You add it in Settings &gt; AI Providers.</p>
+    <div class="mq" data-reveal>
+      <div>
+        <p class="mq-label">AI models</p>
+        <div class="mq-row">
+          <div class="mq-run">
+            <ul class="mq-set" aria-label="AI model providers">
+              <li class="mq-item"><img src="assets/providers/gemini.svg" alt="" width="28" height="28"><span>Gemini</span></li>
+              <li class="mq-item"><img src="assets/providers/claude.svg" alt="" width="28" height="28"><span>Claude</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/openai-mono.svg" alt="" width="28" height="28"><span>OpenAI</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/groq-mono.svg" alt="" width="28" height="28"><span>Groq</span></li>
+              <li class="mq-item"><img src="assets/providers/deepseek.svg" alt="" width="28" height="28"><span>DeepSeek</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/openrouter-mono.svg" alt="" width="28" height="28"><span>OpenRouter</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/ollama-mono.svg" alt="" width="28" height="28"><span>Ollama</span></li>
+              <li class="mq-item"><img src="assets/providers/nvidia.svg" alt="" width="28" height="28"><span>NVIDIA NIM</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="mq-label">Speech to text, in Settings &gt; Audio</p>
+        <div class="mq-row mq-rev">
+          <div class="mq-run">
+            <ul class="mq-set" aria-label="Speech providers">
+              <li class="mq-item"><img class="mono" src="assets/providers/deepgram-mono.svg" alt="" width="28" height="28"><span>Deepgram</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/elevenlabs-mono.svg" alt="" width="28" height="28"><span>ElevenLabs</span></li>
+              <li class="mq-item"><img src="assets/providers/azure.svg" alt="" width="28" height="28"><span>Azure</span></li>
+              <li class="mq-item"><img src="assets/providers/googlecloud.svg" alt="" width="28" height="28"><span>Google Cloud</span></li>
+              <li class="mq-item"><img class="mono" src="assets/providers/ibm-mono.svg" alt="" width="28" height="28"><span>IBM Watson</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="logo-note" data-reveal>Logos are trademarks of their owners, shown to name the provider. Not an endorsement.</p>
+    <div class="needs">
+      <div class="need" data-reveal data-delay="0">
+        <span class="need-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-6.1L5 9.5l5.1-1.9z"/></svg></span>
+        <p class="need-title">AI model</p>
+        <p class="need-text">One key from any provider.</p>
+        <ul class="need-logos" aria-label="AI model providers">
+          <li><img src="assets/providers/gemini.svg" alt="Gemini" width="28" height="28"></li>
+          <li><img src="assets/providers/claude.svg" alt="Claude" width="28" height="28"></li>
+          <li><img class="mono" src="assets/providers/openai-mono.svg" alt="OpenAI" width="28" height="28"></li>
+        </ul>
+      </div>
+      <div class="need need-local" data-reveal data-delay="80">
+        <span class="need-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <p class="need-title">Runs on your computer</p>
+        <p class="need-text">Local models need no key.</p>
+      </div>
+      <div class="need" data-reveal data-delay="160">
+        <span class="need-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        <p class="need-title">Speech to text</p>
+        <p class="need-text">Set in Settings &gt; Audio.</p>
+        <ul class="need-logos" aria-label="Speech providers">
+          <li><img class="mono" src="assets/providers/deepgram-mono.svg" alt="Deepgram" width="28" height="28"></li>
+          <li><img class="mono" src="assets/providers/elevenlabs-mono.svg" alt="ElevenLabs" width="28" height="28"></li>
+          <li><img src="assets/providers/azure.svg" alt="Azure" width="28" height="28"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="platform-band">
+      <h2 class="h2 sub-title" data-reveal>Built for the calls you already take.</h2>
+      <p class="lead" data-reveal>Whisperly detects meetings in Zoom, Google Meet, Microsoft Teams, Webex and more, and listens on your computer.</p>
+      <ul class="mq-set platforms" data-reveal aria-label="Conferencing platforms">
+        <li class="mq-item"><img class="mono" src="assets/platforms/zoom-mono.svg" alt="" width="28" height="28"><span>Zoom</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/googlemeet-mono.svg" alt="" width="28" height="28"><span>Google Meet</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/microsoftteams-mono.svg" alt="" width="28" height="28"><span>Microsoft Teams</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/webex-mono.svg" alt="" width="28" height="28"><span>Webex</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/skype-mono.svg" alt="" width="28" height="28"><span>Skype</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/gotomeeting-mono.svg" alt="" width="28" height="28"><span>GoToMeeting</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/jitsi-mono.svg" alt="" width="28" height="28"><span>Jitsi Meet</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/zoho-mono.svg" alt="" width="28" height="28"><span>Zoho Meeting</span></li>
+        <li class="mq-item"><img class="mono" src="assets/platforms/aircall-mono.svg" alt="" width="28" height="28"><span>Aircall</span></li>
+      </ul>
+      <p class="logo-note" data-reveal>Brand marks are trademarks of their owners, shown to name the app they work with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A3. Who it is for -->
+<section id="who" class="section" aria-labelledby="who-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">00</span> - Who it is for</p>
+    <h2 id="who-title" class="h2" data-reveal>Made for the people who talk for a living.</h2>
+    <div class="cases">
+      <article class="case is-highlight" style="--d:0ms">
+        <p class="case-kicker">Case <span class="num">01</span></p>
+        <h3 class="case-title">Sales call</h3>
+        <p class="case-situation">Discovery calls with a buyer who asks hard questions.</p>
+        <ul class="case-modes"><li><span class="chip">Clarify</span></li><li><span class="chip">Follow Up Question</span></li></ul>
+        <div class="case-sample">
+          <span class="tag">Illustrative sample</span>
+          <p><span class="case-k">Buyer</span> "How is this different from the tool we already pay for?"</p>
+          <p><span class="case-k">Suggestion</span> "Ask what the current tool misses first, then answer for that gap."</p>
+        </div>
+        <p class="case-outcome"><span class="case-k">Illustrative aim</span> Next step booked.</p>
+      </article>
+      <article class="case" style="--d:80ms">
+        <p class="case-kicker">Case <span class="num">02</span></p>
+        <h3 class="case-title">Job interview</h3>
+        <p class="case-situation">Prep and practice answers for questions you know are coming.</p>
+        <ul class="case-modes"><li><span class="chip">What to answer?</span></li><li><span class="chip">Sound smart</span></li></ul>
+        <div class="case-sample">
+          <span class="tag">Illustrative sample</span>
+          <p><span class="case-k">Interviewer</span> "How would you optimize the current algorithm?"</p>
+          <p><span class="case-k">Suggestion</span> "Use a hash map to cache the intermediate results."</p>
+        </div>
+        <p class="case-outcome"><span class="case-k">Outcome</span> A clear answer, in your own words.</p>
+      </article>
+      <article class="case" style="--d:160ms">
+        <p class="case-kicker">Case <span class="num">03</span></p>
+        <h3 class="case-title">Lectures and study</h3>
+        <p class="case-situation">Catch up when a lecture moves fast.</p>
+        <ul class="case-modes"><li><span class="chip">Define</span></li><li><span class="chip">What did I miss?</span></li></ul>
+        <div class="case-sample">
+          <span class="tag">Illustrative sample</span>
+          <p><span class="case-k">Lecturer</span> "Next we look at eventual consistency."</p>
+          <p><span class="case-k">Suggestion</span> "Eventual consistency means replicas converge over time, not instantly."</p>
+        </div>
+        <p class="case-outcome"><span class="case-k">Outcome</span> Notes and the missed term in one place.</p>
+      </article>
+      <article class="case" style="--d:240ms">
+        <p class="case-kicker">Case <span class="num">04</span></p>
+        <h3 class="case-title">Team meetings</h3>
+        <p class="case-situation">Notes, speakers and action items without a note-taker.</p>
+        <ul class="case-modes"><li><span class="chip">Auto-detect meeting type</span></li><li><span class="chip">Speaker labels</span></li><li><span class="chip">Recap</span></li></ul>
+        <div class="case-sample">
+          <span class="tag">Illustrative sample</span>
+          <p><span class="case-k">Output</span> "Action: send the onboarding checklist by Friday. Owner: Priya."</p>
+        </div>
+        <p class="case-outcome"><span class="case-k">Outcome</span> One action list for everyone.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- B. Signal chain -->
+<section id="listens" class="section" aria-labelledby="chain-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">01</span> - Listens</p>
+    <h2 id="chain-title" class="h2" data-reveal>Audio in to overlay.</h2>
+    <div class="chain-box" data-chain data-reveal>
+      <ol class="chain" aria-label="Signal chain: Audio in, Transcript, Question, Answer, Overlay">
+        <li><button class="node" type="button" aria-pressed="true" aria-controls="chain-caption" data-caption="Whisperly captures meeting audio only after you press Start. Nothing is recorded before that."><span class="num">01</span><span class="node-name">Audio in</span></button></li>
+        <li><button class="node" type="button" aria-pressed="false" aria-controls="chain-caption" data-caption="The audio becomes a live transcript line, so you can see what was heard."><span class="num">02</span><span class="node-name">Transcript</span></button></li>
+        <li><button class="node" type="button" aria-pressed="false" aria-controls="chain-caption" data-caption="When the transcript contains a question, it is shown on the overlay as the question you are answering."><span class="num">03</span><span class="node-name">Question</span></button></li>
+        <li><button class="node" type="button" aria-pressed="false" aria-controls="chain-caption" data-caption="The answer appears under a green Suggestion label. You decide what to say."><span class="num">04</span><span class="node-name">Answer</span></button></li>
+        <li><button class="node" type="button" aria-pressed="false" aria-controls="chain-caption" data-caption="The overlay sits on your screen. Hide it with Ctrl+B and bring it back the same way."><span class="num">05</span><span class="node-name">Overlay</span></button></li>
+      </ol>
+      <svg class="chain-svg" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <p id="chain-caption" class="chain-caption" aria-live="polite" data-caption-out>Whisperly captures meeting audio only after you press Start. Nothing is recorded before that.</p>
+  </div>
+</section>
+
+<!-- C. Overlay anatomy -->
+<section id="overlay" class="section" aria-labelledby="anat-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">02</span> - Overlay</p>
+    <h2 id="anat-title" class="h2" data-reveal>The overlay, part by part.</h2>
+    <div class="anat" data-anat data-reveal>
+      <div class="hud" role="img" aria-label="Sample overlay with a status pill, a transcript line, a Suggestion label with an answer, two rows of chips, an ask field and a model label. The parts are listed below the diagram.">
+        <div class="hud-top" data-part="status">
+          <span class="hud-mark"><img class="show-dark" src="assets/brand/symbol-white.svg" alt="" width="16" height="16"><img class="show-light" src="assets/brand/symbol-black.svg" alt="" width="16" height="16"></span>
+          <span class="live-dot"></span>
+          <span class="hud-status">Listening</span>
+          <span class="hud-btn">Hide</span>
+          <span class="hud-stop"></span>
+        </div>
+        <p class="hud-speaker">Interviewer</p>
+        <p class="hud-transcript" data-part="transcript">So how would you optimize the current algorithm?</p>
+        <div class="hud-answer" data-part="answer">
+          <p class="ok-label"><span class="dot-ok"></span>Suggestion</p>
+          <p>A good approach would be to use a hash map to cache the intermediate results.</p>
+        </div>
+        <ul class="chips" role="list" data-part="chips">
+          <li class="chip">What to answer?</li>
+          <li class="chip">Clarify</li>
+          <li class="chip">Follow Up Question</li>
+          <li class="chip">Define</li>
+        </ul>
+        <div class="hud-ask" data-part="ask"><span>Ask a question</span><span class="ask-model">Gemini 3 Flash</span></div>
+      </div>
+      <svg class="anat-lines" aria-hidden="true" focusable="false"></svg>
+      <p class="callout l" data-for="status" data-side="left" aria-hidden="true"><span class="num">1</span> Status</p>
+      <p class="callout l" data-for="transcript" data-side="left" aria-hidden="true"><span class="num">2</span> Transcript</p>
+      <p class="callout r" data-for="answer" data-side="right" aria-hidden="true"><span class="num">3</span> Answer</p>
+      <p class="callout r" data-for="chips" data-side="right" aria-hidden="true"><span class="num">4</span> Chips</p>
+      <p class="callout l" data-for="ask" data-side="left" aria-hidden="true"><span class="num">5</span> Ask</p>
+    </div>
+    <ol class="parts">
+      <li><span class="num">1</span> <strong>Status.</strong> The top pill shows the mark, the state, Hide and the stop square.</li>
+      <li><span class="num">2</span> <strong>Transcript.</strong> The line of speech that was just heard, with the speaker name.</li>
+      <li><span class="num">3</span> <strong>Answer.</strong> The suggested answer, under a green Suggestion label.</li>
+      <li><span class="num">4</span> <strong>Chips.</strong> One-tap actions such as Clarify and Follow Up Question.</li>
+      <li><span class="num">5</span> <strong>Ask.</strong> A field for your own question, with the model label on the right.</li>
+    </ol>
+    <div class="sw" data-sw data-reveal>
+      <div class="sw-head">
+        <h3 class="h3">The start widget</h3>
+        <span class="tag">Illustrative sample</span>
+      </div>
+      <div class="sw-show" data-sw-show>
+        <div class="sw-widget">
+          <img src="assets/screenshots/webp/04-start-widget-alpha.png" width="793" height="254" loading="lazy" alt="Whisperly start widget with a Start mark and Hide button on a status pill, a stop square, mode chips and an ask field.">
+          <span class="sw-ring" data-part="start" aria-hidden="true" style="left:38.6%;top:1.2%;width:5.3%;height:18.9%"></span>
+          <span class="sw-ring" data-part="hide" aria-hidden="true" style="left:44.4%;top:3.2%;width:11.4%;height:16.5%"></span>
+          <span class="sw-ring" data-part="stop" aria-hidden="true" style="left:56%;top:3.2%;width:5.6%;height:16.5%"></span>
+        </div>
+        <button class="sw-callout" type="button" data-state="start" data-row="1"><span class="sw-n">1</span>Start</button>
+        <button class="sw-callout" type="button" data-state="hide" data-row="0"><span class="sw-n">2</span>Hide</button>
+        <button class="sw-callout" type="button" data-state="stop" data-row="1"><span class="sw-n">3</span>Stop</button>
+        <svg class="sw-lines" aria-hidden="true" focusable="false"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D. Modes -->
+<section id="modes" class="section" aria-labelledby="modes-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">03</span> - Modes</p>
+    <h2 id="modes-title" class="h2" data-reveal>One tap: Clarify, Define, Brainstorm.</h2>
+    <p class="lead" data-reveal>Pick a mode and the overlay answers the question in one tap.</p>
+    <div class="modes" data-modes data-reveal>
+      <div class="mode-list" role="tablist" aria-label="Modes" aria-orientation="vertical">
+        <button class="mode-row" type="button" role="tab" id="m0" aria-selected="true" aria-controls="mode-panel" tabindex="0"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">01</span><span class="mode-row-name">What to answer?</span></span><span class="mode-row-hint">Reads the recent lines and suggests what to say now.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m1" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5v.7M12 17h.01"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">02</span><span class="mode-row-name">Clarify</span></span><span class="mode-row-hint">Asks for the detail you still need before you answer.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m2" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">03</span><span class="mode-row-name">Follow Up Question</span></span><span class="mode-row-hint">Suggests one deeper question about the last point.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m3" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">04</span><span class="mode-row-name">What did I miss?</span></span><span class="mode-row-hint">Summarises the last few minutes and flags gaps.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m4" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">05</span><span class="mode-row-name">Sound smart</span></span><span class="mode-row-hint">Suggests a clear reply that uses the right term.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m5" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">06</span><span class="mode-row-name">Brainstorm</span></span><span class="mode-row-hint">Offers five short ideas for the problem just raised.</span></span></button>
+        <button class="mode-row" type="button" role="tab" id="m6" aria-selected="false" aria-controls="mode-panel" tabindex="-1"><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 4.5v18"/></svg></span><span class="mode-body"><span class="mode-line"><span class="mode-idx">07</span><span class="mode-row-name">Define</span></span><span class="mode-row-hint">Explains the term just used, in one plain sentence.</span></span></button>
+      </div>
+      <div class="mode-stage">
+        <div class="flow">
+          <span class="flow-line" aria-hidden="true"></span>
+          <ol class="flow-steps" aria-label="Flow: Transcript, Prompt, Answer">
+            <li class="flow-node"><span class="flow-dot" aria-hidden="true"></span>Transcript</li>
+            <li class="flow-node"><span class="flow-dot" aria-hidden="true"></span>Prompt</li>
+            <li class="flow-node"><span class="flow-dot" aria-hidden="true"></span>Answer</li>
+          </ol>
+        </div>
+        <div class="mode-card">
+          <div class="mode-head"><p class="mode-name" data-mode-name>What to answer?</p><span class="tag">Illustrative sample</span></div>
+          <div class="seg mode-seg" role="tablist" aria-label="Mode details">
+            <button type="button" role="tab" id="p0" aria-selected="true" aria-controls="mode-panel" tabindex="0">Context</button>
+            <button type="button" role="tab" id="p1" aria-selected="false" aria-controls="mode-panel" tabindex="-1">Prompt</button>
+            <button type="button" role="tab" id="p2" aria-selected="false" aria-controls="mode-panel" tabindex="-1">Sample output</button>
+          </div>
+          <div class="mode-text" id="mode-panel" role="tabpanel" aria-labelledby="p0" data-panel><div data-slot="ctx"><p>Interviewer: How would you handle a list that changes while you read it?</p><p>Interviewer: Walk me through your first step.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <template id="mode-src-0"><div data-slot="ctx"><p>Interviewer: How would you handle a list that changes while you read it?</p><p>Interviewer: Walk me through your first step.</p></div><p data-slot="prompt">Read the recent transcript and suggest a short answer I can say out loud now.</p><p data-slot="output">Start with the direct answer, then give one reason. Keep it under thirty seconds. End by checking whether the question needs more detail.</p></template>
+    <template id="mode-src-1"><div data-slot="ctx"><p>Interviewer: Can this design scale to a million users?</p><p>Interviewer: Which part worries you most?</p></div><p data-slot="prompt">Explain what the speaker means in plain words, and name the one detail you still need.</p><p data-slot="output">They are asking about load, not team size. Ask whether the target is reads or writes per second. That detail sets the design.</p></template>
+    <template id="mode-src-2"><div data-slot="ctx"><p>Interviewer: We put a queue between the two services.</p><p>Candidate: It keeps them loosely coupled.</p></div><p data-slot="prompt">Suggest one follow-up question that goes deeper into the last point the speaker made.</p><p data-slot="output">What happens when the queue fills up? Ask how the team handles retries and dropped messages. Keep it to one question.</p></template>
+    <template id="mode-src-3"><div data-slot="ctx"><p>Customer: Budget is fine for now, but legal wants a review.</p><p>Customer: We can start in March if the contract is ready.</p></div><p data-slot="prompt">Summarise the last few minutes in three short points, and flag anything you may have missed.</p><p data-slot="output">Legal wants a contract review before March. The customer can start in March. Budget was not covered in detail, so ask about it next.</p></template>
+    <template id="mode-src-4"><div data-slot="ctx"><p>Lecturer: Next we look at eventual consistency.</p><p>Student: Is it the same as the CAP theorem?</p></div><p data-slot="prompt">Suggest a clear, confident reply that uses the right term and stays accurate.</p><p data-slot="output">Eventual consistency is one side of the trade-off that CAP describes. Say that replicas converge over time, not instantly. Then give one example.</p></template>
+    <template id="mode-src-5"><div data-slot="ctx"><p>Team lead: We need ideas for onboarding new hires faster.</p><p>Designer: Our setup docs are out of date.</p></div><p data-slot="prompt">Suggest five short ideas for the problem the team just raised, with one line each.</p><p data-slot="output">1. Keep a short setup checklist. 2. Pair each hire with a buddy. 3. Refresh the docs in one sprint.</p></template>
+    <template id="mode-src-6"><div data-slot="ctx"><p>Lecturer: The gradient tells us the direction of steepest ascent.</p><p>Student: What does gradient mean here?</p></div><p data-slot="prompt">Define the term the speaker just used in one plain sentence, then give a short example.</p><p data-slot="output">A gradient is the vector of partial derivatives of a function. It points where the function grows fastest.</p></template>
+  </div>
+</section>
+
+<!-- E. Context and keys -->
+<section id="context" class="section" aria-labelledby="context-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">04</span> - Context</p>
+    <h2 id="context-title" class="h2" data-reveal>Context and keys.</h2>
+    <div class="ctx" data-ctx data-reveal>
+      <div class="ctx-head" data-head>
+        <p class="lead">Add your resume in Settings, and answers start from your background. Use it to answer questions about your own experience.</p>
+      </div>
+      <div class="ctx-head" data-head hidden>
+        <p class="lead">Add your own AI key in Settings &gt; AI Providers. Use the provider you choose.</p>
+      </div>
+      <div class="seg ctx-seg" role="tablist" aria-label="Settings topic">
+        <button type="button" role="tab" id="ct0" aria-selected="true" aria-controls="card-a" tabindex="0" data-ctx-tab>Resume and skills</button>
+        <button type="button" role="tab" id="ct1" aria-selected="false" aria-controls="card-b" tabindex="-1" data-ctx-tab>AI key</button>
+      </div>
+      <div class="ctx-stack" data-stack>
+        <div class="ctx-card is-front" id="card-a" role="tabpanel" aria-labelledby="ct0" data-card>
+          <img class="ctx-shot" src="assets/screenshots/webp/12-settings-intelligence-dark-crop.webp" width="1505" height="940" loading="lazy" alt="Whisperly Settings, Intelligence page, dark theme, where the skills and notes options are.">
+          <p class="ctx-card-title">Resume and skills</p>
+          <p class="ctx-card-cap">Your resume and the skills answers follow.</p>
+        </div>
+        <div class="ctx-card is-back" id="card-b" role="tabpanel" aria-labelledby="ct1" aria-hidden="true" data-card>
+          <img class="ctx-shot" src="assets/screenshots/webp/05-settings-ai-providers-dark-crop.webp" width="1505" height="940" loading="lazy" alt="Whisperly Settings, AI Providers page, dark theme, where you choose the active model and add your own AI key.">
+          <p class="ctx-card-title">AI key</p>
+          <p class="ctx-card-cap">Add your key and pick the provider you use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- F. Hide demo -->
+<section id="hide" class="section" aria-labelledby="hide-title">
+  <div class="wrap split-2">
+    <div data-reveal>
+      <p class="eyebrow"><span class="num">05</span> - Hide</p>
+      <h2 id="hide-title" class="h2">Hide with Ctrl+B.</h2>
+      <p class="lead">Press Ctrl+B to hide the overlay. You can step away from an answer without closing the app.</p>
+    </div>
+    <div data-reveal>
+      <div class="demo" data-demo>
+        <div class="demo-frame" aria-hidden="true">
+          <div class="meet-side"><span></span><span></span><span></span></div>
+          <div class="demo-main">
+          <div class="hud demo-overlay">
+            <div class="hud-top">
+              <span class="hud-mark"><img class="show-dark" src="assets/brand/symbol-white.svg" alt="" width="16" height="16"><img class="show-light" src="assets/brand/symbol-black.svg" alt="" width="16" height="16"></span>
+              <span class="live-dot"></span>
+              <span class="hud-status">Listening</span>
+              <span class="hud-stop"></span>
+            </div>
+            <p class="ok-label"><span class="dot-ok"></span>Suggestion</p>
+            <p class="demo-answer">A good approach would be to use a hash map to cache the intermediate results.</p>
+            <span class="tag">Illustrative sample</span>
+          </div>
+          <div class="meet-grid">
+            <span class="meet-tile">PM</span><span class="meet-tile">AL</span>
+            <span class="meet-tile">JK</span><span class="meet-tile">RS</span>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-row">
+        <button class="btn-secondary" type="button" aria-pressed="false" data-hide-toggle>Hide with Ctrl+B</button>
+        <span class="keys" data-keys aria-hidden="true"><kbd class="keycap">Ctrl</kbd><span class="key-plus">+</span><kbd class="keycap">B</kbd></span>
+        <p class="caption" role="status" aria-live="polite" data-hide-caption>Overlay shown. Press Ctrl+B to hide it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- G. Theme card -->
+<section id="themes" class="section" aria-labelledby="themes-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">06</span> - Themes</p>
+    <h2 id="themes-title" class="h2" data-reveal>Dark when it's dark. Light when it's not.</h2>
+    <p class="lead" data-reveal>Follows your system.</p>
+    <div class="theme-wrap" data-reveal>
+      <div class="seg" role="group" aria-label="Panel theme">
+        <button type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+      </div>
+      <div class="theme-card" data-theme-card data-theme="dark" aria-hidden="true">
+        <img class="theme-shot" src="assets/screenshots/webp/03-past-meetings-dark.webp" width="1160" height="500" loading="lazy" alt="Whisperly past meetings list with sample meetings (illustrative)"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- H. How it works -->
+<section id="steps" class="section" aria-labelledby="steps-title">
+  <div class="wrap narrow">
+    <p class="eyebrow" data-reveal><span class="num">07</span> - How it works</p>
+    <h2 id="steps-title" class="h2" data-reveal>Add a key. Press Start. Ask. Review.</h2>
+    <div class="timeline" data-timeline>
+      <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(0 .5)"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></g></svg></span>
+          <p class="step-no">01</p>
+          <h3 class="h3">Add a key</h3>
+          <p>Open Settings &gt; AI Providers and add your own AI key. Use the provider you choose.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(-1 0)"><path d="M6 3l14 9-14 9z"/></g></svg></span>
+          <p class="step-no">02</p>
+          <h3 class="h3">Press Start</h3>
+          <p>Press Start Whisperly to begin a meeting. Meetings start without capturing microphone or system audio unless you set it.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+          <p class="step-no">03</p>
+          <h3 class="h3">Ask</h3>
+          <p>The question appears on the overlay when it is asked in your meeting. The suggested answer appears under it.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <p class="step-no">04</p>
+          <h3 class="h3">Review</h3>
+          <p>Meeting detail has the notes and a follow-up email you can review. They are ready when the meeting ends.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- I. Compare -->
+<section id="compare" class="section" aria-labelledby="compare-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span class="num">08</span> - Compare</p>
+    <h2 id="compare-title" class="h2" data-reveal>Why Whisperly</h2>
+    <p class="lead" data-reveal>Whisperly runs on your computer and captures meeting audio only when you start it. Meeting bots join the call as a visible participant.</p>
+    <div class="matrix" data-reveal>
+      <div class="mx-head mx-row" aria-hidden="true">
+        <span></span>
+        <span class="mx-hi-head"><span class="pill">Whisperly</span></span>
+        <span class="mx-bot-head">Meeting bots that join the call</span>
+      </div>
+      <ul class="mx-rows">
+        <li class="mx-row">
+          <div class="mx-topic"><h3 class="mx-name">Where it runs</h3><p class="mx-sub">The app runs on your PC, so you decide when it starts.</p></div>
+          <div class="mx-val mx-hi"><span class="mx-label pill">Whisperly</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>On your computer.</span></span></div>
+          <div class="mx-val mx-bot"><span class="mx-label">Meeting bots that join the call</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>On a cloud service.</span></span></div>
+        </li>
+        <li class="mx-row">
+          <div class="mx-topic"><h3 class="mx-name">Who sees it</h3><p class="mx-sub">The suggested answer appears on your screen while you talk.</p></div>
+          <div class="mx-val mx-hi"><span class="mx-label pill">Whisperly</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You, in your overlay.</span></span></div>
+          <div class="mx-val mx-bot"><span class="mx-label">Meeting bots that join the call</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Everyone in the call, as a visible participant.</span></span></div>
+        </li>
+        <li class="mx-row">
+          <div class="mx-topic"><h3 class="mx-name">Your AI key</h3><p class="mx-sub">You choose the provider and the key, so the model choice stays with you.</p></div>
+          <div class="mx-val mx-hi"><span class="mx-label pill">Whisperly</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your own key (BYOK). Use the provider you choose.</span></span></div>
+          <div class="mx-val mx-bot"><span class="mx-label">Meeting bots that join the call</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Usually part of their subscription.</span></span></div>
+        </li>
+        <li class="mx-row">
+          <div class="mx-topic"><h3 class="mx-name">Setup</h3><p class="mx-sub">No bot has to join each meeting, so setup is one step.</p></div>
+          <div class="mx-val mx-hi"><span class="mx-label pill">Whisperly</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Install and press Start.</span></span></div>
+          <div class="mx-val mx-bot"><span class="mx-label">Meeting bots that join the call</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Invite the bot to the call every time.</span></span></div>
+        </li>
+        <li class="mx-row">
+          <div class="mx-topic"><h3 class="mx-name">Audio</h3><p class="mx-sub">Audio is captured only after you press Start, so nothing records before that.</p></div>
+          <div class="mx-val mx-hi"><span class="mx-label pill">Whisperly</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Captured only when you start it.</span></span></div>
+          <div class="mx-val mx-bot"><span class="mx-label">Meeting bots that join the call</span><span class="mx-line"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Joins the call audio.</span></span></div>
+        </li>
+      </ul>
+    </div>
+    <p class="caption" data-reveal>General comparison based on how meeting bots usually work. Check any product before you decide.</p>
+  </div>
+</section>
+
+<!-- J. Download -->
+<section id="download" class="section" aria-labelledby="download-title">
+  <div class="wrap narrow">
+    <p class="eyebrow" data-reveal><span class="num">09</span> - Download</p>
+    <h2 id="download-title" class="h2" data-reveal>Download for Windows.</h2>
+    <p class="lead" data-reveal>The installer sets Whisperly up for your user only, so no admin prompt appears. It is not code-signed yet, so Windows SmartScreen may warn you before it runs.</p>
+    <div class="download" data-reveal>
+      <div class="dl-panel">
+        <a class="btn-primary" href="#"><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a>
+        <p class="meta">Version 3.3.0 - 497 MB - Windows installer</p>
+        <div class="copy-chip">
+          <span class="label">SHA-256</span>
+          <span class="hash">7e65b0a1a0365a5640417509d16fead61dcafd1f7f11ea25233a1be2d37208bc</span>
+          <button class="btn-secondary" type="button" data-copy="7e65b0a1a0365a5640417509d16fead61dcafd1f7f11ea25233a1be2d37208bc">Copy</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-live></p>
+        <ol class="dl-steps">
+          <li><span class="step-no">01</span><h3 class="h3">Run the installer</h3><p>Installs for your user only. No admin prompt.</p></li>
+          <li><span class="step-no">02</span><h3 class="h3">Allow screen and microphone access</h3><p>Allow access when Windows asks.</p></li>
+          <li><span class="step-no">03</span><h3 class="h3">Add an AI key and press Start Whisperly</h3><p>Add a key in Settings &gt; AI Providers.</p></li>
+        </ol>
+      </div>
+      <div class="links">
+        <button class="btn-secondary" type="button" data-legal="release-notes">Release notes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K. Requirements, providers and FAQ -->
+<section id="faq" class="section" aria-labelledby="req-title">
+  <div class="wrap narrow">
+    <p class="eyebrow" data-reveal><span class="num">10</span> - Requirements and FAQ</p>
+    <h2 id="req-title" class="h2" data-reveal>What you need</h2>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Windows</h3></summary>
+      <p>Whisperly is a Windows installer. It installs for your user only, so no admin prompt appears. Run the installer from your downloads folder.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">An AI key</h3></summary>
+      <p>Add a key in Settings &gt; AI Providers before you press Start Whisperly. Whisperly uses the provider you choose.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Screen and microphone access</h3></summary>
+      <p>Allow access when Windows asks. Audio is captured only when you start a meeting.</p>
+    </details>
+  </div>
+  <div class="wrap narrow">
+    <h2 class="h2 sub-title" data-reveal>Common questions</h2>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Does it need an AI key?</h3></summary>
+      <p>Yes. Add a key in Settings &gt; AI Providers, then press Start Whisperly. Use the provider you choose.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Can others see it?</h3></summary>
+      <p>By default Whisperly is set to Detectable. The overlay can then appear in a shared screen or a recording. Turn the Detectable switch off on the launcher to keep the overlay out of screen capture.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Does it record all my audio?</h3></summary>
+      <p>No. A meeting starts without capturing microphone or system audio, unless that setting is on.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">What does Hide with Ctrl+B do?</h3></summary>
+      <p>It hides the overlay. Press Ctrl+B again to show it.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Can I use my own resume?</h3></summary>
+      <p>Yes. Add your resume in Settings, and answers start from your background.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Does it work on macOS or Linux?</h3></summary>
+      <p>Not yet. The current download is for Windows.</p>
+    </details>
+    <details class="acc" data-reveal>
+      <summary><h3 class="h3">Windows warns about an unknown publisher.</h3></summary>
+      <p>The installer is not code-signed yet, so Windows SmartScreen may warn. Choose More info, then Run anyway.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- L. Footer -->
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="#">
+      <img class="show-dark" src="assets/brand/wordmark-light.svg" alt="Whisperly" width="107" height="24">
+      <img class="show-light" src="assets/brand/wordmark-dark.svg" alt="Whisperly" width="107" height="24">
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <button class="link-btn" type="button" data-legal="legal-privacy">Privacy</button>
+      <button class="link-btn" type="button" data-legal="legal-terms">Terms</button>
+      <a href="mailto:farzam.professor@gmail.com">Contact</a>
+    </nav>
+    <p class="caption foot-copy"><img class="show-dark" src="assets/brand/symbol-white.svg" alt="" width="20" height="20"><img class="show-light" src="assets/brand/symbol-black.svg" alt="" width="20" height="20"><span>&copy; 2026 Whisperly</span></p>
+  </div>
+</footer>
+
+<dialog id="legal-privacy" class="legal" aria-labelledby="legal-privacy-title">
+  <div class="legal-body">
+    <h2 id="legal-privacy-title" class="legal-title">Privacy</h2>
+    <div class="legal-scroll">
+      <p>This page explains how Whisperly handles your data.</p>
+      <h3>Audio</h3>
+      <p>Whisperly captures meeting audio only after you press Start. Nothing is recorded before that.</p>
+      <h3>Where the app runs</h3>
+      <p>Whisperly runs on your computer.</p>
+      <h3>Your AI key</h3>
+      <p>Whisperly uses your own AI key. The text sent for an answer goes to the provider you choose, and that provider processes it under its own terms.</p>
+      <h3>Tracking</h3>
+      <p>Whisperly does not add its own tracking script.</p>
+      <h3>Deleting your data</h3>
+      <p>You can delete the app and its local data from your computer at any time.</p>
+      <h3>Consent and recording laws</h3>
+      <p>You are responsible for meeting the consent and recording laws where you are.</p>
+      <p class="legal-date">Last updated: 2026</p>
+    </div>
+    <button class="btn-secondary legal-close" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<dialog id="legal-terms" class="legal" aria-labelledby="legal-terms-title">
+  <div class="legal-body">
+    <h2 id="legal-terms-title" class="legal-title">Terms</h2>
+    <div class="legal-scroll">
+      <h3>Use</h3>
+      <p>Whisperly helps you during meetings. You decide what to say and how to use any answer.</p>
+      <h3>Your AI key</h3>
+      <p>You are responsible for your AI key and for the terms and charges of the provider you choose.</p>
+      <h3>No warranty</h3>
+      <p>Whisperly is provided as is, without warranty of any kind.</p>
+      <h3>Consent and recording laws</h3>
+      <p>You are responsible for meeting the consent and recording laws where you are.</p>
+      <p class="legal-date">Last updated: 2026</p>
+    </div>
+    <button class="btn-secondary legal-close" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<dialog id="release-notes" class="legal" aria-labelledby="release-notes-title">
+  <div class="legal-body">
+    <h2 id="release-notes-title" class="legal-title">Release notes</h2>
+    <div class="legal-scroll" data-notes></div>
+    <button class="btn-secondary legal-close" type="button" data-close>Close</button>
+  </div>
+</dialog>
+</body>
+</html>

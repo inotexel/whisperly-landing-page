@@ -1,0 +1,478 @@
+/* Signal Field. Colours, radii, fonts and easing come from assets/tokens.css only.
+   Mobile first. Animation is gated by html.motion (set by js/site.js), so no-JS and reduced motion show final states. */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-main);color:var(--color-text-primary);font-family:var(--font-title);font-size:16px;line-height:1.6;transition:background-color var(--dur-fast),color var(--dur-fast)}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--color-text-primary);text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+p,h1,h2,h3{margin:0}
+button{font:inherit;color:inherit}
+figure{margin:0}
+:where(a,button,summary,[tabindex],[role=slider]):focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Layers: canvas and grain sit behind or above content and never take clicks. */
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:url("../assets/grain.svg");opacity:.06}
+.site-header,main,.site-footer{position:relative;z-index:1}
+.skip-link{position:absolute;left:16px;top:-80px;z-index:3;padding:10px 18px;border-radius:var(--radius-pill);background:var(--color-bg-card);min-height:44px;line-height:24px}
+.skip-link:focus{top:16px}
+
+/* Layout */
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:16px}
+.wrap.narrow{max-width:760px}
+@media (min-width:640px){.wrap{padding-inline:24px}}
+.section{padding-block:56px}
+@media (min-width:960px){.section{padding-block:96px}}
+
+/* Type */
+.display{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:600;letter-spacing:-0.02em;margin-bottom:20px;text-wrap:balance}
+.h2{font-size:clamp(32px,4vw,48px);line-height:1.1;font-weight:600;letter-spacing:-0.02em;margin-bottom:16px;text-wrap:balance}
+.h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px}
+.lead{font-size:18px;line-height:1.5;color:var(--color-text-secondary);margin-top:12px;margin-bottom:24px;max-width:68ch}
+.body{color:var(--color-text-secondary);margin-bottom:16px}
+.caption,.meta{font-size:13px;line-height:1.4;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.meta{margin-top:12px}
+.eyebrow{font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:12px}
+.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;line-height:1.3;font-weight:500;color:var(--color-text-secondary);border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);padding:2px 10px}
+.pill{display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border:1px solid var(--color-accent-border);border-radius:var(--radius-pill);background:var(--color-accent-subtle);font-size:12px;font-weight:600;line-height:1.3;color:var(--color-text-primary)}
+.ok-label{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:2px 10px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--color-success) 16%,transparent);font-size:12px;line-height:1.3;font-weight:600;color:var(--color-text-primary)}
+.dot-ok{width:8px;height:8px;border-radius:50%;background:var(--color-success);flex:none}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* Buttons. Amber is the primary CTA only. */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 24px;border:0;border-radius:var(--radius-pill);background:var(--cta-gradient);color:var(--color-on-accent);font-family:var(--font-display);font-size:20px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(0,0,0,.1),0 6px 20px rgba(232,180,111,.4);transition:transform var(--cta-in) var(--cta-spring),box-shadow var(--cta-in) var(--cta-spring)}
+.btn-primary img{width:18px;height:18px}
+.mark-paper{display:none}
+[data-theme=light] .btn-primary{background:var(--color-accent);color:var(--color-on-accent);box-shadow:none}
+[data-theme=light] .btn-primary .mark-ink{display:none}
+[data-theme=light] .btn-primary .mark-paper{display:block}
+.btn-primary:disabled{background:var(--color-accent-subtle);color:var(--color-text-secondary);box-shadow:none;cursor:not-allowed}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);background:var(--color-bg-card);color:var(--color-text-primary);font-size:14px;font-weight:500;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color var(--dur-quick) var(--ease-smooth-out)}
+.btn-secondary:hover{background:var(--color-bg-row-hover)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:640px){.btn-primary:hover:not(:disabled){transform:scale(1.015)}}
+.btn-primary:active:not(:disabled){transform:scale(.985);transition-duration:var(--cta-press)}
+
+/* Header */
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.brand{display:inline-flex;min-height:44px;align-items:center}
+.brand img{height:24px;width:auto}
+.show-dark{display:none}
+.show-light{display:none}
+[data-theme=dark] .show-dark{display:block}
+[data-theme=light] .show-light{display:block}
+.site-nav{display:none}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--color-text-secondary);text-decoration:none}
+.site-nav a:hover{color:var(--color-text-primary)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--color-border-muted);border-radius:50%;background:var(--color-bg-card);cursor:pointer}
+[data-theme=dark] .theme-toggle .moon{display:none}
+[data-theme=light] .theme-toggle .sun{display:none}
+@media (min-width:960px){.site-nav{display:flex;gap:24px}}
+
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:112px 64px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.actions{margin-top:8px}
+
+/* Hero signal: transcript, moving bars, suggestion card with chips. Stacked on mobile, two columns from 960. */
+.signal{display:grid;gap:16px;width:100%}
+.sig-q{font-size:15px;line-height:1.4;color:var(--color-text-primary);min-height:2.8em}
+.sig-svg{width:100%;height:auto;overflow:visible}
+.sig-bar{fill:var(--color-text-secondary);opacity:.8}
+.sig-line{fill:none;stroke:var(--color-text-primary);stroke-width:2;stroke-linecap:round;display:none}
+.sig-chip{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--color-overlay-border);border-radius:20px;background:color-mix(in srgb,var(--color-bg-card) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sig-answer{font-size:15px;line-height:1.45;color:var(--color-text-secondary)}
+.sig-chips{display:flex;flex-wrap:wrap;gap:8px}
+.signal .tag{justify-self:start}
+@media (min-width:960px){
+  .signal{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:auto 1fr auto;grid-template-areas:"q card" "wave card" "tag card";column-gap:32px;align-items:center}
+  .sig-q{grid-area:q}
+  .sig-svg{grid-area:wave}
+  .sig-chip{grid-area:card}
+  .signal .tag{grid-area:tag}
+  .sig-line{display:block}
+}
+
+/* Hero motion: bars move forever. The text loop runs only when html.motion and the is-live class are set (js/diagrams.js). */
+.motion .sig-bar{transform-box:fill-box;transform-origin:50% 50%;animation:bar 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -110ms)}
+@keyframes bar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.is-live .sig-q .w,.is-live .sig-answer .w{opacity:0;transition:opacity 180ms var(--ease-smooth-out)}
+.is-live .sig-q .w.on,.is-live .sig-answer .w.on{opacity:1}
+.is-live .sig-q{transition:opacity 400ms var(--ease-smooth-out)}
+.is-live .sig-q.is-out{opacity:0}
+.is-live .sig-chip{opacity:0;transform:translateY(16px);transition:opacity 480ms var(--ease-smooth-out),transform 480ms var(--ease-smooth-out)}
+.is-live .sig-chip.on{opacity:1;transform:none}
+.is-live .sig-chip.is-out{opacity:0}
+.is-live .chip-clarify.pulse{animation:chip-pulse 600ms var(--ease-smooth-out) 1}
+@keyframes chip-pulse{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* Section B: signal chain. The SVG sits at z 1 above the canvas; nodes sit at z 2 above the connectors.
+   Connector paths are computed in js/diagrams.js from the node edges. */
+.chain-box{position:relative}
+.chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:40px}
+.chain > li{position:relative;z-index:2;min-width:0}
+.chain-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.chain-svg path{fill:none;stroke:var(--color-text-secondary);stroke-width:1}
+.chain-svg .pulse{fill:var(--color-accent);opacity:0}
+.node{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;min-height:96px;padding:20px;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-card);text-align:left;font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;cursor:pointer;transition:border-color var(--dur-quick) var(--ease-smooth-out),background-color var(--dur-quick) var(--ease-smooth-out)}
+.node .num{font-size:12px;font-weight:600;color:var(--color-text-secondary)}
+.node:hover{background:var(--color-bg-row-hover)}
+.node[aria-pressed=true]{border-color:var(--color-accent-border);background:var(--color-accent-subtle)}
+@media (min-width:960px){
+  .chain{flex-direction:row;align-items:center;gap:56px}
+  .chain > li{flex:1 1 0}
+}
+.motion .chain-svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 520ms linear}
+.motion .chain-svg path.is-on{stroke-dashoffset:0}
+.chain-caption{min-height:4.5em;margin-top:24px;max-width:68ch;font-size:16px;line-height:1.6;color:var(--color-text-primary)}
+
+/* Section C: overlay anatomy. The callout lines sit above the card (z 2 over the HUD at z 1). */
+.hud{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;width:min(100%,380px);margin:0 auto;padding:16px;border:1px solid var(--color-overlay-border);border-radius:20px;background:color-mix(in srgb,var(--color-bg-card) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hud-top{display:flex;align-items:center;gap:8px;align-self:center;padding:6px 10px;border-radius:var(--radius-pill);background:var(--color-bg-item-active)}
+.hud-mark img{width:16px;height:16px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--color-success)}
+.hud-status{font-size:13px;font-weight:500;line-height:1.3}
+.hud-btn{padding:2px 10px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);font-size:12px;line-height:1.3}
+.hud-stop{width:10px;height:10px;border-radius:2px;background:var(--color-text-primary)}
+.hud-speaker{font-size:12px;line-height:1.3;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.hud-transcript{font-size:15px;line-height:1.4}
+.hud-answer{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--color-bg-sidebar)}
+.hud-answer p:last-child{font-size:15px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);font-size:13px;font-weight:500;line-height:1}
+.hud-ask{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);font-size:14px;color:var(--color-text-secondary)}
+.ask-model{font-size:12px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.anat{position:relative;padding-block:32px}
+.anat-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none;z-index:2}
+.anat-lines path{fill:none;stroke:var(--color-text-secondary);stroke-width:1;stroke-dasharray:1}
+.anat-lines .anat-end{fill:var(--color-text-secondary)}
+.callout{display:none;position:absolute;width:170px;margin:0;align-items:center;gap:8px;font-size:13px;line-height:1.3;pointer-events:none}
+.callout.l{left:0;flex-direction:row-reverse;justify-content:flex-start}
+.callout.r{right:0}
+.callout .num{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--color-border-muted);border-radius:50%;font-size:12px;font-weight:600;background:var(--color-bg-card)}
+.anat.is-ready .callout{display:flex}
+.anat.is-ready .anat-lines{display:block}
+.parts{list-style:none;margin:24px auto 0;padding:0;max-width:68ch;display:grid;gap:12px}
+.parts li{display:flex;gap:12px;align-items:baseline;font-size:15px;color:var(--color-text-secondary)}
+.parts strong{color:var(--color-text-primary);font-weight:600}
+.parts .num{font-size:12px;font-weight:600;color:var(--color-text-primary)}
+@media (min-width:960px){
+  .anat.is-ready .hud{width:380px}
+}
+
+/* Section D: modes. Desktop: a vertical list of seven rows on the left, the flow strip and card on the right.
+   Mobile: the list is a horizontal row of chips above the flow strip and card. */
+.modes{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.mode-ico{flex:none;display:grid;place-items:center;width:24px;height:24px;color:var(--color-text-secondary)}
+.mode-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mode-body{display:grid;gap:2px;min-width:0}
+.mode-line{display:flex;align-items:baseline;gap:8px;min-width:0}
+.mode-idx{font-size:11px;line-height:1.3;font-weight:600;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.mode-list{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.mode-row{flex:0 0 auto;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);background:var(--color-bg-card);text-align:left;white-space:nowrap;cursor:pointer;scroll-snap-align:start;transition:border-color var(--dur-quick) var(--ease-smooth-out),background-color var(--dur-quick) var(--ease-smooth-out)}
+.mode-row:hover{background:var(--color-bg-row-hover)}
+.mode-row[aria-selected=true]{border-color:var(--color-accent-border);background:var(--color-accent-subtle)}
+.mode-row[aria-selected=true] .mode-ico{color:var(--color-accent)}
+.mode-row-name{font-size:16px;font-weight:500;line-height:1.3}
+.mode-row-hint{display:none}
+.mode-stage{min-width:0;display:flex;flex-direction:column}
+.flow{position:relative;margin-bottom:16px}
+.flow-steps{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow-node{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;font-size:14px;font-weight:500;line-height:1.3;color:var(--color-text-secondary)}
+.flow-node.is-active{color:var(--color-text-primary)}
+.flow-dot{flex:none;width:10px;height:10px;border-radius:50%;border:1px solid var(--color-text-secondary);background:var(--color-bg-main)}
+.flow-node.is-active .flow-dot{border-color:var(--color-accent);background:var(--color-accent)}
+/* The line runs from the first dot centre (left 5px) to the active dot centre. JS sets scaleX 0, 0.5 or 1 of 2/3 of the track. */
+.flow-line{position:absolute;top:4.5px;left:5px;width:calc(200% / 3);height:1px;background:var(--color-text-secondary);transform-origin:0 50%}
+.motion .flow-line{transition:transform 250ms var(--ease-smooth-out)}
+.mode-card{position:relative;flex:1;min-width:0;padding:24px;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-card)}
+[data-theme=dark] .mode-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.mode-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.mode-name{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-0.01em}
+.mode-seg{display:flex;width:100%;margin:16px 0 0}
+.seg.mode-seg button{flex:1 1 0;min-width:0;padding:0 8px;font-size:13px}
+.mode-text{min-width:0;min-height:calc(3 * 1.6em);margin-top:16px;font-size:16px;line-height:1.6}
+.mode-text p{margin-bottom:8px}
+.motion .mode-text{transition:opacity 125ms var(--ease-smooth-out)}
+.mode-text.is-swap{opacity:0}
+@media (min-width:960px){
+  .modes{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:stretch}
+  .mode-list{flex-direction:column;overflow:visible;padding:0;gap:4px}
+  .mode-row{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;align-items:start;flex:1 1 0;width:100%;min-height:56px;padding:12px 16px 12px 18px;border:0;border-left:2px solid transparent;border-radius:0 12px 12px 0;white-space:normal}
+  .mode-ico{margin-top:-2px}
+  .mode-row[aria-selected=true]{border-left-color:var(--color-accent);background:var(--color-bg-item-active)}
+  .mode-row-name{font-size:16px;font-weight:600}
+  .mode-row-hint{display:block;font-size:13px;line-height:1.4;color:var(--color-text-secondary)}
+}
+
+/* Section E: context and keys. Heads and a segmented toggle sit above a stack of two cards. The front card is full size;
+   the back card is offset by --ox/--oy, scaled and dimmed. Switching is animated in js/site.js. */
+.ctx{display:grid;max-width:720px;margin-inline:auto}
+#context .wrap{text-align:center}
+.ctx-head{min-width:0;margin-bottom:56px}
+.ctx-head[hidden]{display:none}
+.ctx-head .lead{margin:0 auto}
+@keyframes ctx-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.motion .ctx-head.is-entering > *{animation:ctx-rise 300ms var(--ease-smooth-out) both}
+.seg.ctx-seg{justify-self:center;margin:0 0 40px}
+.ctx-stack{--ox:40px;--oy:24px;display:grid;width:100%;padding:0 var(--ox) var(--oy) 0}
+.ctx-card{grid-area:1/1;min-width:0;padding:16px;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-card)}
+.ctx-card.is-front{transform:none;opacity:1;filter:none}
+.ctx-card.is-back{transform:translate(var(--ox),var(--oy)) scale(.95);opacity:.7;filter:brightness(.8);cursor:pointer}
+.ctx-card.is-back:hover{transform:translate(var(--ox),calc(var(--oy) - 4px)) scale(.95)}
+.motion .ctx-card.is-back{transition:transform 200ms var(--ease-smooth-out)}
+.ctx-shot{display:block;width:100%;height:auto;border:1px solid var(--color-border-muted);border-radius:12px}
+.ctx-card-title{margin-top:16px;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em}
+.ctx-card-cap{margin-top:4px;font-size:15px;line-height:1.45;color:var(--color-text-secondary)}
+@media (max-width:639px){.ctx-stack{--ox:20px;--oy:14px}}
+
+/* Section F: hide demo. A warm frame with a meeting grid and the overlay card. Keycaps press for 120ms on each toggle. */
+.split-2{display:grid;gap:32px;align-items:center}
+@media (min-width:960px){.split-2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.demo{position:relative}
+.demo-frame{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:16px;padding:20px;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-sidebar)}
+.demo-main{display:grid;gap:12px;align-content:start;min-width:0}
+.meet-side{display:grid;align-content:start;gap:10px;padding-top:4px}
+.meet-side span{display:block;height:10px;border-radius:var(--radius-pill);background:var(--color-bg-row-hover)}
+.meet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.meet-tile{display:grid;place-items:center;aspect-ratio:16/9;border:1px solid var(--color-border-muted);border-radius:12px;background:var(--color-bg-card);font-size:16px;font-weight:600;color:var(--color-text-secondary)}
+.demo-overlay{width:min(100%,300px);margin:0 0 0 auto;padding:12px;gap:8px}
+.demo-overlay .hud-top{align-self:flex-start}
+.motion .demo-overlay{transition:opacity 260ms var(--ease-smooth-out),transform 260ms var(--ease-smooth-out),filter 260ms var(--ease-smooth-out)}
+.demo.is-hidden .demo-overlay{opacity:0;transform:translateY(8px);filter:blur(4px)}
+.demo-answer{font-size:14px;line-height:1.45}
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
+.keys{display:inline-flex;align-items:center;gap:6px}
+.key-plus{font-size:12px;color:var(--color-text-secondary)}
+.keycap{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border:1px solid var(--color-border-muted);border-radius:8px;background:var(--color-bg-card);font:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--color-text-primary);box-shadow:0 3px 0 var(--color-overlay-border)}
+.motion .keycap{transition:transform 120ms var(--ease-smooth-out),box-shadow 120ms var(--ease-smooth-out)}
+.keys.is-pressed .keycap{transform:translateY(2px);box-shadow:0 1px 0 var(--color-overlay-border)}
+
+/* Section G: theme card. One card with the Past meetings list. The Dark and Light buttons set data-theme on it,
+   so its tokens and colours switch together. */
+.theme-wrap{display:grid;gap:16px}
+.theme-wrap .seg{display:flex;width:100%;margin:0}
+.theme-wrap .seg button{flex:1 1 0}
+.theme-card{width:100%;overflow:hidden;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-main);color:var(--color-text-primary)}
+/* Placeholder light state: the dark capture is inverted until a light capture exists. */
+.theme-card[data-theme=light] .theme-shot{filter:invert(1) hue-rotate(180deg)}
+.motion .theme-shot{transition:filter 260ms var(--ease-smooth-out)}
+.motion .theme-card,.motion .theme-card *{transition:background-color 260ms var(--ease-smooth-out),color 260ms var(--ease-smooth-out),border-color 260ms var(--ease-smooth-out)}
+.seg{display:inline-flex;gap:4px;margin-top:16px;padding:4px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);background:var(--color-bg-card)}
+.seg button{min-width:88px;min-height:44px;padding:0 18px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-text-secondary);font-size:14px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--color-bg-item-active);color:var(--color-text-primary)}
+.launcher{display:flex;flex-direction:column;gap:12px;padding:20px}
+.lx-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lx-title{font-size:18px;font-weight:600;letter-spacing:-0.01em}
+.lx-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lx-row{padding:12px 14px;border:1px solid var(--color-border-muted);border-radius:14px;background:var(--color-bg-card)}
+.lx-main{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lx-name{font-size:15px;font-weight:600;line-height:1.3}
+.lx-time{flex:none;font-size:12px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.lx-note{margin-top:4px;font-size:13px;line-height:1.4;color:var(--color-text-secondary)}
+
+/* Section H: timeline. Tile column is 56px with the 2px rail at its centre (left 27px). Icons are 28px, stroke 1.5.
+   Tiles are opaque and sit above the rail, so the rail shows only between tiles. */
+.timeline{position:relative;margin-top:32px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.rail{position:absolute;left:27px;top:0;height:0;width:2px;background:var(--color-border-muted)}
+.rail-fill{position:absolute;left:0;top:0;width:2px;height:0;background:var(--color-accent)}
+.step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:24px;min-width:0}
+.step > :not(.tile){grid-column:2}
+.tile{position:relative;z-index:1;grid-column:1;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--color-bg-card);color:var(--color-text-secondary);transition:background-color var(--dur-quick) var(--ease-smooth-out),color var(--dur-quick) var(--ease-smooth-out)}
+.tile .icon{width:28px;height:28px;stroke-width:1.5}
+.step.is-current .tile{background:color-mix(in srgb,var(--color-accent) 12%,var(--color-bg-card));color:var(--color-accent)}
+.steps .h3{font-size:24px;line-height:1.25;margin-bottom:8px}
+.step-no{font-size:12px;font-weight:600;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.step p:last-child{color:var(--color-text-secondary);max-width:60ch}
+.motion .rail-fill{transition:height 120ms linear}
+
+/* Section I: compare. One grid template for the header and every row, so columns line up. Stacked cards under 640px. */
+.matrix{margin:24px 0}
+.mx-rows{list-style:none;margin:0;padding:0}
+.mx-head,.mx-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
+.mx-head{align-items:end}
+.mx-head > span{min-width:0}
+.mx-rows .mx-row{min-height:56px}
+.mx-bot-head{padding:0 20px 12px;font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.mx-hi-head{padding:16px 20px 12px;border:1px solid var(--color-accent);border-bottom:0;border-radius:20px 20px 0 0;background:var(--color-bg-elevated)}
+.mx-topic{display:grid;gap:4px;align-content:center;padding:20px 20px 20px 0;border-top:1px solid var(--color-border-muted);min-width:0}
+.mx-sub{font-size:16px;line-height:1.5;color:var(--color-text-secondary)}
+.mx-topic > .icon{flex:none;width:20px;height:20px;color:var(--color-text-secondary)}
+.mx-name{font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.mx-val{display:flex;flex-direction:column;gap:8px;padding:20px;border-top:1px solid var(--color-border-muted);min-width:0}
+.mx-line{display:flex;align-items:flex-start;gap:10px}
+.mx-line > .icon{flex:none;width:18px;height:18px;margin-top:3px}
+.mx-bot{font-size:16px;line-height:1.5;color:var(--color-text-secondary)}
+.mx-hi{font-size:18px;font-weight:600;line-height:1.4;color:var(--color-text-primary);background:var(--color-bg-elevated);border-inline:1px solid var(--color-accent);border-top:0}
+.mx-label{display:none}
+.mx-row:last-child .mx-topic,.mx-row:last-child .mx-bot{border-bottom:1px solid var(--color-border-muted)}
+.mx-row:last-child .mx-hi{border-bottom:1px solid var(--color-accent);border-radius:0 0 20px 20px}
+.mx-row:last-child .mx-topic,.mx-row:last-child .mx-bot{margin-bottom:16px}
+@media (max-width:639px){
+  .mx-head{display:none}
+  .mx-rows{display:grid;gap:16px}
+  .mx-row{grid-template-columns:minmax(0,1fr);min-height:0;border:1px solid var(--color-border-muted);border-radius:20px;overflow:hidden}
+  .mx-topic{padding:16px 16px 0;border-top:0}
+  .mx-val{border-top:0;padding:0}
+  .mx-hi{margin:12px 12px 0;padding:14px;border:1px solid var(--color-accent);border-radius:16px}
+  .mx-bot{padding:14px 16px 16px}
+  .mx-hi .mx-label{display:inline-flex;align-self:flex-start}
+  .mx-bot .mx-label{display:block;font-size:12px;color:var(--color-text-secondary)}
+  .mx-row:last-child .mx-topic,.mx-row:last-child .mx-bot{border-bottom:0}
+  .mx-row:last-child .mx-hi{border-radius:16px}
+}
+
+/* Section J: download */
+.download{display:flex;flex-direction:column;gap:24px;align-items:flex-start;margin-top:24px}
+.dl-panel{display:flex;flex-direction:column;gap:16px;align-items:flex-start;width:100%}
+.copy-chip{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:6px 6px 6px 16px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);background:var(--color-bg-card)}
+.copy-chip .label{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.hash{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.dl-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;width:100%}
+.dl-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:16px}
+.dl-steps .step-no{grid-row:span 2;margin:4px 0 0}
+.dl-steps p{color:var(--color-text-secondary)}
+
+/* Section K: requirements, provider band and FAQ. Accordion: question is an H3 in the summary; the answer sits in a soft panel below it. */
+.sub-title{margin-top:48px}
+.acc{border-top:1px solid var(--color-border-muted)}
+.acc:last-of-type{border-bottom:1px solid var(--color-border-muted)}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:20px 0;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .h3{margin:0}
+.acc summary::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform 250ms var(--ease-smooth-out)}
+.acc[open] summary::after{transform:rotate(225deg)}
+.acc p{margin:0 0 20px;padding:20px;border-radius:16px;background:var(--color-bg-sidebar);font-size:17px;line-height:1.6;color:var(--color-text-secondary);max-width:68ch}
+
+/* Provider band: two marquee rows (opposite directions) and a short note. Logos are 28px, each with its name below. */
+.mq{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+.mq-label{margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.mq-row{overflow:hidden}
+.mq-run{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 40px}
+.mq-set{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 40px;margin:0;padding:0;list-style:none}
+.mq-item{display:grid;justify-items:center;gap:8px;min-width:96px}
+.mq-item img{width:28px;height:28px;object-fit:contain}
+.mq-item span{font-size:14px;line-height:1.3;color:var(--color-text-secondary);white-space:nowrap}
+[data-theme=dark] img.mono{filter:invert(1)}
+.motion .mq-run{flex-wrap:nowrap;justify-content:flex-start;width:max-content;gap:0;animation:marquee 40s linear infinite}
+.motion .mq-set{flex:none;flex-wrap:nowrap;justify-content:flex-start;gap:40px;padding-right:40px}
+.motion .mq-rev .mq-run{animation-direction:reverse}
+.motion .mq-row:hover .mq-run{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.needs{display:grid;gap:16px;margin-top:32px}
+@media (min-width:960px){.needs{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.need{position:relative;display:grid;align-content:start;justify-items:start;min-width:0;padding:24px;border-radius:16px}
+.need-local{border:1px solid var(--color-border-muted)}
+.need-tile{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:14px;background:var(--color-bg-card);color:var(--color-text-secondary)}
+.need-local .need-tile{background:var(--color-accent-subtle);color:var(--color-accent)}
+.need-tile .icon{width:24px;height:24px;stroke-width:1.5}
+.motion .need-tile{transition:transform 200ms var(--ease-smooth-out)}
+.motion .need:hover .need-tile{transform:translateY(-4px)}
+.need-title{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.01em}
+.need-text{margin-top:4px;font-size:15px;line-height:1.5;color:var(--color-text-secondary)}
+.need-logos{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.need-logos img{width:28px;height:28px;object-fit:contain}
+.platform-band{text-align:center}
+.platform-band .lead{margin-inline:auto}
+/* Overrides the marquee set rules under html.motion: the platform row wraps and is centred, with equal 120px items. */
+.mq-set.platforms{margin-top:32px;padding-right:0;flex-wrap:wrap;justify-content:center;gap:24px 40px}
+.platforms .mq-item{width:120px;min-width:0}
+
+/* Who it is for: four case cards, two columns from 960. Only the Sales card takes the amber highlight. */
+.cases{display:grid;gap:20px}
+@media (min-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case{display:flex;flex-direction:column;gap:16px;min-width:0;padding:24px;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-card)}
+.case.is-highlight{border-color:var(--color-accent)}
+.case p{margin:0}
+.case-kicker,.case-k{font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.case-title{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-0.01em}
+.case-situation{font-size:18px;line-height:1.5}
+.case-modes{display:grid;gap:8px;justify-items:start;margin:0;padding:0;list-style:none}
+/* Under html.motion: cards rise 12px and fade in once (js/site.js adds .is-in), 80ms apart (--d). Hover lifts 4px. */
+@keyframes case-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.motion .case:not(.is-in){opacity:0}
+.motion .case.is-in{animation:case-rise 360ms var(--ease-smooth-out) var(--d,0ms) backwards}
+.motion .case{transition:transform 200ms var(--ease-smooth-out)}
+@media (hover:hover){.motion .case:hover{transform:translateY(-4px)}}
+.case-sample{display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--color-bg-sidebar);font-size:16px;line-height:1.5}
+.case-sample .tag{justify-self:start}
+.case-outcome{margin-top:auto;font-size:16px;line-height:1.5}
+
+/* Footer */
+.site-footer{padding-block:48px;border-top:1px solid var(--color-border-muted)}
+.footer-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.footer-links a,.link-btn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-size:14px;font-weight:500;color:var(--color-text-secondary);text-decoration:none;cursor:pointer}
+.footer-links a:hover,.link-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.foot-copy{display:inline-flex;align-items:center;gap:8px}
+.foot-copy img{width:20px;height:20px}
+
+/* Legal dialogs (Privacy, Terms, Release notes). Native modal: Esc closes, focus returns to the opening button.
+   Title and Close stay fixed; only .legal-scroll moves. */
+.legal{width:min(640px,calc(100% - 32px));max-height:min(80vh,720px);padding:0;border:1px solid var(--color-border-muted);border-radius:20px;background:var(--color-bg-card);color:var(--color-text-primary)}
+.legal[open]{display:flex;flex-direction:column}
+.legal::backdrop{background:var(--color-scrim)}
+.legal-body{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0;padding:28px}
+.legal-title{flex:none;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-0.01em}
+.legal-scroll{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;padding-right:8px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--color-text-secondary) 40%,transparent) transparent}
+.legal-scroll::-webkit-scrollbar{width:8px}
+.legal-scroll::-webkit-scrollbar-track{background:transparent}
+.legal-scroll::-webkit-scrollbar-thumb{border-radius:8px;background:color-mix(in srgb,var(--color-text-secondary) 40%,transparent)}
+.legal h3{margin-top:8px;font-size:16px;font-weight:600;line-height:1.3}
+.legal p{font-size:15px;line-height:1.6;color:var(--color-text-secondary)}
+.legal .legal-date{margin-top:8px;font-size:13px;color:var(--color-text-secondary)}
+.legal-close{flex:none;justify-self:start;margin-top:8px}
+.rn{display:grid;gap:12px;min-width:0}
+.legal .rn-ver{margin-top:0;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-0.01em}
+.rn-date{font-size:13px;font-weight:400;color:var(--color-text-secondary)}
+.rn-group{margin-top:4px;font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.rn-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.rn-list li{font-size:16px;line-height:1.5;font-weight:600;color:var(--color-text-primary)}
+.legal .rn-body{margin-top:4px;font-size:14px;font-weight:400;line-height:1.6;color:var(--color-text-secondary)}
+
+/* Start widget (section 02): the real widget, large and centred, with three callouts. Callouts sit above the widget
+   from 960px, each centred over its part with a 1px line down to it; below 960px they stack as a list under the widget.
+   Hover or focus on a callout turns on that part's amber ring, the only amber here. */
+.sw{margin-top:48px}
+.sw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sw-show{position:relative;display:grid;gap:8px;width:min(100%,640px);margin-inline:auto}
+.sw-widget{position:relative;width:100%}
+.sw-widget img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+[data-theme=light] .sw-widget img{filter:drop-shadow(0 12px 20px rgba(14,13,12,.18))}
+.sw-ring{position:absolute;border:2px solid var(--color-accent);border-radius:14px;pointer-events:none;opacity:0}
+.sw-ring.is-on{opacity:1}
+.motion .sw-ring{transition:opacity 200ms var(--ease-smooth-out)}
+.sw-callout{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--color-border-muted);border-radius:var(--radius-pill);background:var(--color-bg-card);color:var(--color-text-primary);font-size:14px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+.sw-callout:hover{background:var(--color-bg-row-hover)}
+.sw-n{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--color-border-muted);border-radius:50%;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.sw-lines{display:none}
+.sw-lines path{fill:none;stroke:var(--color-text-secondary);stroke-width:1}
+.sw-lines circle{fill:var(--color-text-secondary)}
+@media (min-width:960px){
+  .sw-show.is-ready{padding-top:120px}
+  .sw-show.is-ready .sw-callout{position:absolute;top:0;transform:translateX(-50%);min-height:44px;width:max-content}
+  .sw-show.is-ready .sw-callout[data-row="1"]{top:56px}
+  .sw-show.is-ready .sw-lines{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+}
+
+
+/* Motion: only when html.motion is set. Opacity, transform, filter and stroke-dashoffset only. */
+@keyframes rise{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.motion .sig-svg{animation:rise 520ms var(--ease-smooth-out) .2s both}
+.motion .anat-lines path{transition:stroke-dashoffset 600ms var(--ease-smooth-out)}
+.motion .anat.is-ready:not(.is-drawn) .anat-lines path{stroke-dashoffset:1}
+.motion .callout{transition:opacity 400ms var(--ease-smooth-out)}
+.motion .anat.is-ready:not(.is-drawn) .callout{opacity:0}
+.motion .anat-end{transition:opacity 400ms var(--ease-smooth-out)}
+.motion .anat.is-ready:not(.is-drawn) .anat-end{opacity:0}
+
+.theme-shot{display:block;width:100%;height:auto}
+
+.logo-note{margin-top:24px;font-size:12px;line-height:1.5;color:var(--color-text-secondary)}

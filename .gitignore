@@ -1,0 +1,11 @@
+# Old iterations, not deployed
+site/
+previews/
+# Local tooling and OS files
+node_modules/
+.DS_Store
+Thumbs.db
+.vercel/
+# Internal agent notes and design guide, not for the public repo
+CLAUDE.md
+docs/
