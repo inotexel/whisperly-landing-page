@@ -218,3 +218,60 @@ if (!reduce) {
 
 reveal();
 initDiagrams(!reduce);
+
+// Email gate: every "Download for Windows" button opens a modal first. The installer only starts after a valid email.
+// For now the email is kept in localStorage and sent to GATE_ENDPOINT when one is set (JSON body {app, email, version}; see docs/google-sheet-collector.gs).
+// Without a backend the download still proceeds, so set GATE_ENDPOINT before launch to actually collect addresses.
+const GATE_APP = 'Whisperly'; // app name written to the sheet's App column
+const GATE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx__-hAHHQlaR45myoH3aiaalpye0yVVVR6P9Ulio17tnbLQ48ccUpOGYlZ4m3ZNLwF/exec';
+const gate = document.getElementById('email-gate');
+const gateForm = gate.querySelector('[data-gate-form]');
+const gateEmail = gate.querySelector('[data-gate-email]');
+const gateError = gate.querySelector('[data-gate-error]');
+const gateSubmit = gate.querySelector('[data-gate-submit]');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let gateUrl = '';
+let gateOpener = null;
+document.querySelectorAll('[data-download]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    gateUrl = a.dataset.download;
+    gateOpener = a;
+    gateError.textContent = '';
+    gateEmail.removeAttribute('aria-invalid');
+    try { gateEmail.value = localStorage.getItem('whisperly-email') || ''; } catch (err) { /* storage blocked */ }
+    gate.showModal();
+    gateEmail.focus();
+  });
+});
+gate.addEventListener('close', () => gateOpener?.focus());
+gateEmail.addEventListener('input', () => {
+  gateError.textContent = '';
+  gateEmail.removeAttribute('aria-invalid');
+});
+gateForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = gateEmail.value.trim();
+  if (!EMAIL_RE.test(email)) {
+    gateEmail.setAttribute('aria-invalid', 'true');
+    gateError.textContent = email ? 'Enter a valid email address, like you@company.com.' : 'Email is required to download.';
+    gateEmail.focus();
+    return;
+  }
+  gateSubmit.disabled = true;
+  try { localStorage.setItem('whisperly-email', email); } catch (err) { /* storage blocked */ }
+  if (GATE_ENDPOINT) {
+    try {
+      // Apps Script web apps send no CORS headers, so use a no-cors text/plain POST (no preflight). The response is unreadable by design.
+      await fetch(GATE_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: GATE_APP, email, version: '3.3.0' }) });
+    } catch (err) { /* do not block the download if the endpoint is unreachable */ }
+  }
+  gateSubmit.disabled = false;
+  const link = document.createElement('a');
+  link.href = gateUrl;
+  link.download = '';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  gate.close();
+});

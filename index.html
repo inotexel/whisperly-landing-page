@@ -48,7 +48,7 @@
     <div>
       <h1 id="hero-title" class="display">It listens. You answer.</h1>
       <p class="lead">Whisperly listens to your meeting and shows a suggested answer while you talk.</p>
-      <p class="actions"><a class="btn-primary" href="https://github.com/inotexel/whisperly-landing-page/releases/download/v3.3.0/Whisperly-Setup-3.3.0.exe" download><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a></p>
+      <p class="actions"><a class="btn-primary" href="#download" data-download="https://github.com/inotexel/whisperly-landing-page/releases/download/v3.3.0/Whisperly-Setup-3.3.0.exe"><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a></p>
       <p class="meta">Version 3.3.0 - 497 MB - Windows installer</p>
     </div>
     <div class="signal" aria-hidden="true" data-signal>
@@ -541,7 +541,7 @@
     <p class="lead" data-reveal>The installer sets Whisperly up for your user only, so no admin prompt appears. It is not code-signed yet, so Windows SmartScreen may warn you before it runs.</p>
     <div class="download" data-reveal>
       <div class="dl-panel">
-        <a class="btn-primary" href="https://github.com/inotexel/whisperly-landing-page/releases/download/v3.3.0/Whisperly-Setup-3.3.0.exe" download><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a>
+        <a class="btn-primary" href="#download" data-download="https://github.com/inotexel/whisperly-landing-page/releases/download/v3.3.0/Whisperly-Setup-3.3.0.exe"><img class="mark-ink" src="assets/brand/symbol-black.svg" alt="" width="18" height="18"><img class="mark-paper" src="assets/brand/symbol-white.svg" alt="" width="18" height="18"><span>Download for Windows</span></a>
         <p class="meta">Version 3.3.0 - 497 MB - Windows installer</p>
         <div class="copy-chip">
           <span class="label">SHA-256</span>
@@ -678,6 +678,20 @@
     <div class="legal-scroll" data-notes></div>
     <button class="btn-secondary legal-close" type="button" data-close>Close</button>
   </div>
+</dialog>
+
+<dialog id="email-gate" class="legal" aria-labelledby="email-gate-title">
+  <form class="legal-body gate" method="dialog" novalidate data-gate-form>
+    <h2 id="email-gate-title" class="legal-title">Enter your email to download</h2>
+    <p class="gate-lead">We use it to send you updates about Whisperly. Your download starts as soon as you continue.</p>
+    <label class="gate-label" for="gate-email">Email address</label>
+    <input class="gate-input" id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="gate-error" data-gate-email>
+    <p class="gate-error" id="gate-error" role="alert" data-gate-error></p>
+    <div class="gate-actions">
+      <button class="btn-primary" type="submit" data-gate-submit><span>Continue to download</span></button>
+      <button class="btn-secondary" type="button" data-close>Cancel</button>
+    </div>
+  </form>
 </dialog>
 </body>
 </html>

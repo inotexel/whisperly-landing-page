@@ -476,3 +476,15 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;back
 .theme-shot{display:block;width:100%;height:auto}
 
 .logo-note{margin-top:24px;font-size:12px;line-height:1.5;color:var(--color-text-secondary)}
+
+/* Email gate (shown before the installer downloads). Reuses the .legal dialog shell. */
+.gate{gap:10px}
+.gate-lead{font-size:15px;line-height:1.6;color:var(--color-text-secondary)}
+.gate-label{margin-top:8px;font-size:13px;font-weight:600;color:var(--color-text-primary)}
+.gate-input{width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--color-border-muted);border-radius:var(--radius-md);background:var(--color-bg-main);color:var(--color-text-primary);font:inherit;font-size:16px}
+.gate-input:focus-visible{outline:2px solid var(--color-accent-focus);outline-offset:2px;border-color:var(--color-accent)}
+.gate-input[aria-invalid=true]{border-color:var(--color-text-danger)}
+.gate-error{min-height:20px;font-size:13px;line-height:1.5;color:var(--color-text-danger)}
+.legal .gate-error{font-size:13px;color:var(--color-text-danger)}
+.gate-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+.gate-actions .btn-primary{min-height:48px;font-size:18px}
