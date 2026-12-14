@@ -1,7 +1,8 @@
 // PostHog analytics. Loads the PostHog script once, then exposes track() for custom events.
 // Set POSTHOG_KEY (Project API key, starts with "phc_") and POSTHOG_HOST (us or eu) below. With no key nothing loads.
 // Do not send email addresses or other personal data in event properties.
-const POSTHOG_KEY = '';
+const POSTHOG_KEY = 'phc_qk29WDvZqSjgVm2YeANN3mhkZoQc7UbbnLv689zjR9rF';
+const APP = 'Whisperly'; // sent with every event so several sites can share one PostHog project
 const POSTHOG_HOST = 'https://us.i.posthog.com'; // EU projects: https://eu.i.posthog.com
 
 let ready = false;
@@ -15,6 +16,7 @@ if (POSTHOG_KEY && !navigator.doNotTrack?.match(/^1$/)) {
     capture_pageleave: true,
     autocapture: true,
   });
+  window.posthog.register({ app: APP });
   ready = true;
 }
 
