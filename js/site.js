@@ -3,6 +3,9 @@
 import { reveal } from '../assets/snippets/motion.js';
 import { setListening } from './field.js';
 import { initDiagrams } from './diagrams.js';
+import { track, trackSections } from './analytics.js';
+
+trackSections();
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +21,7 @@ themeToggle.addEventListener('click', () => {
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) { /* storage blocked: keep the choice for this page only */ }
   themeLabel();
+  track('theme_toggled', { theme: next });
 });
 themeLabel();
 
@@ -236,6 +240,7 @@ document.querySelectorAll('[data-download]').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
     gateUrl = a.dataset.download;
+    track('download_clicked', { location: a.closest('section')?.id || 'header' });
     gateOpener = a;
     gateError.textContent = '';
     gateEmail.removeAttribute('aria-invalid');
@@ -245,6 +250,7 @@ document.querySelectorAll('[data-download]').forEach(a => {
   });
 });
 gate.addEventListener('close', () => gateOpener?.focus());
+gate.addEventListener('cancel', () => track('download_gate_dismissed'));
 gateEmail.addEventListener('input', () => {
   gateError.textContent = '';
   gateEmail.removeAttribute('aria-invalid');
@@ -254,11 +260,13 @@ gateForm.addEventListener('submit', async e => {
   const email = gateEmail.value.trim();
   if (!EMAIL_RE.test(email)) {
     gateEmail.setAttribute('aria-invalid', 'true');
+    track('download_email_invalid');
     gateError.textContent = email ? 'Enter a valid email address, like you@company.com.' : 'Email is required to download.';
     gateEmail.focus();
     return;
   }
   gateSubmit.disabled = true;
+  track('download_started', { version: '3.3.0' });
   try { localStorage.setItem('whisperly-email', email); } catch (err) { /* storage blocked */ }
   if (GATE_ENDPOINT) {
     try {
